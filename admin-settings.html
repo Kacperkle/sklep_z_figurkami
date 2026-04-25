@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administratora - Ustawienia</title>
+    <meta name="description" content="Panel administratora sklepu Warhammer 40k – konfiguruj ustawienia sklepu, SEO, płatności i dostawy.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        html, body { overflow-x: hidden; max-width: 100vw; }
+    </style>
+</head>
+<body>
+    <div class="offcanvas offcanvas-start admin-offcanvas" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel" role="dialog">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="adminSidebarLabel"><i class="bi bi-shield-lock-fill"></i> W40k ADMIN</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item"><a href="admin-index.html" class="nav-link text-light"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a></li>
+                <li><a href="admin-products.html" class="nav-link text-light"><i class="bi bi-boxes me-2"></i> Asortyment</a></li>
+                <li><a href="admin-orders.html" class="nav-link text-light"><i class="bi bi-receipt me-2"></i> Zamówienia</a></li>
+                <li><a href="admin-settings.html" class="nav-link active"><i class="bi bi-gear me-2"></i> Ustawienia</a></li>
+            </ul>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-accent admin-navbar">
+        <div class="container-fluid">
+            <button id="adminSidebarToggle" class="btn btn-outline-accent me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menu nawigacji">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <a class="navbar-brand text-accent brand-font" href="index.html">
+                <i class="bi bi-shield-lock-fill"></i> W40k ADMIN
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3 d-none d-sm-inline"><i class="bi bi-person-circle"></i> JanAdmin1</span>
+                <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sklep</span></a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid flex-grow-1 d-flex p-0" style="overflow-x: hidden; min-height: 0;">
+        <div class="d-flex flex-column p-3 admin-sidebar admin-sidebar-static" style="width: 250px;">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item">
+                    <a href="admin-index.html" class="nav-link text-light"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a>
+                </li>
+                <li>
+                    <a href="admin-products.html" class="nav-link text-light"><i class="bi bi-boxes me-2"></i> Asortyment</a>
+                </li>
+                <li>
+                    <a href="admin-orders.html" class="nav-link text-light"><i class="bi bi-receipt me-2"></i> Zamówienia</a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="nav-link active bg-accent text-dark fw-bold"><i class="bi bi-gear me-2"></i> Ustawienia</a>
+                </li>
+            </ul>
+        </div>
+        <main class="flex-grow-1 p-4 bg-dark">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+                <h1 class="h2 text-light brand-font">Ustawienia Sklepu</h1>
+            </div>
+            <ul class="nav nav-tabs border-secondary mb-4" id="settingsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active bg-transparent text-light border-accent border-bottom-0" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button" role="tab">Ogólne</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link bg-transparent text-muted border-secondary" id="shipping-tab" data-bs-toggle="tab" data-bs-target="#shipping" type="button" role="tab">Płatności i Dostawa</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link bg-transparent text-muted border-secondary" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles" type="button" role="tab">Pracownicy</button>
+                </li>
+            </ul>
+            <div class="tab-content text-light mb-5" id="settingsTabsContent">
+                <div class="tab-pane fade show active" id="general" role="tabpanel">
+                    <div class="bg-card p-4 rounded border border-secondary">
+                        <form>
+                            <h2 class="h5 mb-4">Informacje podstawowe</h2>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Nazwa sklepu</label>
+                                    <input type="text" class="form-control" value="W40k-SHOP">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Adres E-mail kontaktowy</label>
+                                    <input type="email" class="form-control" value="kontakt@w40k-shop.pl">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Telefon</label>
+                                    <input type="text" class="form-control" value="+48 123 456 789">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Adres fizyczny (Stacjonarny/Siedziba)</label>
+                                    <input type="text" class="form-control" value="ul. Bitewna 40, Pruszków">
+                                </div>
+                            </div>
+                            <h2 class="h5 mb-4 pt-3 border-top border-secondary">Konfiguracja SEO</h2>
+                            <div class="row g-3 mb-4">
+                                <div class="col-12">
+                                    <label class="form-label text-muted small mb-1">Nazwa sklepu</label>
+                                    <input type="text" class="form-control" value="Sklep Figurkowy Warhammer">
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label text-muted">Meta Description</label>
+                                    <textarea class="form-control" rows="3">Sklep internetowy z figurkami Warhammer. Najlepsze zestawy Age of Sigmar, W40k i farby modelarskie.</textarea>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-accent"><i class="bi bi-save me-2"></i> Zapisz zmiany</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="shipping" role="tabpanel">
+                    <div class="bg-card p-4 rounded border border-secondary mb-4">
+                        <h2 class="h5 mb-4">Metody dostawy</h2>
+                        <form class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Paczkomat InPost (Cena PLN)</label>
+                                <input type="number" step="0.01" class="form-control" value="14.99">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Kurier DPD (Cena PLN)</label>
+                                <input type="number" step="0.01" class="form-control" value="19.99">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-muted">Darmowa dostawa od (PLN)</label>
+                                <input type="number" step="1" class="form-control" value="300">
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="button" class="btn btn-accent btn-sm">Aktualizuj cennik dostaw</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="bg-card p-4 rounded border border-secondary">
+                        <h2 class="h5 mb-4">Bramka płatnicza (API)</h2>
+                        <form class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Gateway Provider</label>
+                                <select class="form-select bg-dark text-light border-secondary">
+                                    <option value="payu" selected>PayU</option>
+                                    <option value="p24">Przelewy24</option>
+                                    <option value="stripe">Stripe</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Tryb działania</label>
+                                <select class="form-select bg-dark text-light border-secondary">
+                                    <option value="test" selected>Sandbox (Testowy)</option>
+                                    <option value="prod">Produkcja</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted">Public API Key</label>
+                                <input type="text" class="form-control font-monospace text-muted" value="pk_test_51xxxxxxxxxxxxxxxxx..." disabled>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label text-muted">Secret API Key</label>
+                                <input type="password" class="form-control font-monospace" value="sk_test_asdfghjkl;">
+                            </div>
+                            <div class="col-12 mt-3">
+                                <button type="button" class="btn btn-warning btn-sm">Zapisz konfigurację API</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="roles" role="tabpanel">
+                    <div class="bg-card p-4 rounded border border-secondary text-center py-5">
+                        <i class="bi bi-people display-1 text-secondary mb-3 d-block"></i>
+                        <h3 class="h4">Zarządzanie uprawnieniami</h3>
+                        <p class="text-muted w-50 mx-auto">Dodawanie ról dla pracowników (np. administrator, magazynier, obsługa klienta) będzie dostępne po pełnym zintegrowaniu z bazą danych.</p>
+                        <button class="btn btn-outline-light mt-2" disabled>Dodaj pracownika</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.nav-link[data-bs-toggle="tab"]');
+            tabs.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', (e) => {
+                    document.querySelectorAll('.nav-link[data-bs-toggle="tab"]').forEach(t => {
+                        t.classList.remove('active', 'text-light', 'border-accent');
+                        t.classList.add('text-muted');
+                    });
+                    const activeTab = e.target;
+                    activeTab.classList.remove('text-muted');
+                    activeTab.classList.add('active', 'text-light', 'border-accent');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

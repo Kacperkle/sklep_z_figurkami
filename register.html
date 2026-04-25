@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejestracja | Sklep Warhammer</title>
+    <meta name="description" content="Zarejestruj się w sklepie Warhammer 40k. Załóż konto, aby szybciej realizować zamówienia, śledzić historię zakupów i zarządzać swoim profilem.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-dice-d20"></i> W40k-SHOP
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a class="nav-link text-accent d-flex align-items-center gap-1" href="cart.html">
+                    <i class="bi bi-cart3 fs-5"></i>
+                    <span id="cart-badge" class="badge rounded-pill bg-danger">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-5 flex-grow-1 d-flex align-items-center justify-content-center">
+        <div class="w-100" style="max-width: 500px;">
+            <div class="bg-card p-4 rounded border border-secondary shadow">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-plus display-1 text-accent mb-3"></i>
+                    <h1 class="h3 mb-3 fw-bold brand-font text-light">Dołącz do nas</h1>
+                    <p class="text-muted small">Załóż nowe konto, aby szybciej realizować zamówienia i sprawdzać ich historię.</p>
+                </div>
+                <form class="needs-validation" action="login.html" novalidate>
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label for="firstName" class="form-label text-light">Imię</label>
+                            <input type="text" class="form-control" id="firstName" placeholder="Wpisz imię" required>
+                            <div class="invalid-feedback">Imię jest wymagane.</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <label for="lastName" class="form-label text-light">Nazwisko</label>
+                            <input type="text" class="form-control" id="lastName" placeholder="Wpisz nazwisko" required>
+                            <div class="invalid-feedback">Nazwisko jest wymagane.</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label text-light">Adres E-mail</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-envelope"></i></span>
+                            <input type="email" class="form-control" id="email" placeholder="twojadres@email.pl" required>
+                            <div class="invalid-feedback">Podaj prawidłowy adres email.</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label text-light">Hasło</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-key"></i></span>
+                            <input type="password" class="form-control" id="password" minlength="8" required>
+                            <div class="invalid-feedback">Hasło musi mieć co najmniej 8 znaków.</div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="passwordConfirm" class="form-label text-light">Powtórz powtórz</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-secondary text-muted"><i class="bi bi-shield-lock"></i></span>
+                            <input type="password" class="form-control" id="passwordConfirm" minlength="8" required>
+                            <div class="invalid-feedback">Powtórz hasło.</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent w-100 py-2 fw-bold text-uppercase mb-3" type="submit">Zarejestruj się</button>
+                    <div class="text-center">
+                        <span class="text-muted small">Masz już konto? <a href="login.html" class="text-accent text-decoration-none">Zaloguj się</a></span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer class="py-4 text-light bg-dark border-top border-secondary mt-auto text-center">
+        <span class="text-muted small">&copy; 2026 W40K-SHOP</span>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+    <script>
+        (function () {
+            'use strict'
+            var forms = document.querySelectorAll('.needs-validation')
+            var password = document.getElementById("password")
+            var confirmPassword = document.getElementById("passwordConfirm")
+
+            function validatePassword(){
+                if(password.value != confirmPassword.value) {
+                    confirmPassword.setCustomValidity("Hasła nie pasują do siebie");
+                } else {
+                    confirmPassword.setCustomValidity('');
+                }
+            }
+
+            password.onchange = validatePassword;
+            confirmPassword.onkeyup = validatePassword;
+
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })()
+    </script>
+</body>
+</html>
+

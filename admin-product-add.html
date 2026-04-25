@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj Produkt - Panel Administratora</title>
+    <meta name="description" content="Panel administratora sklepu Warhammer 40K - dodawanie nowych produktów, zarządzanie ofertą i magazynem.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        html, body { overflow-x: hidden; max-width: 100vw; }
+    </style>
+</head>
+<body>
+    <div class="offcanvas offcanvas-start admin-offcanvas" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel" role="dialog">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="adminSidebarLabel"><i class="bi bi-shield-lock-fill"></i> W40k ADMIN</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item"><a href="admin-index.html" class="nav-link text-light"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a></li>
+                <li><a href="admin-products.html" class="nav-link active"><i class="bi bi-boxes me-2"></i> Asortyment</a></li>
+                <li><a href="admin-orders.html" class="nav-link text-light"><i class="bi bi-receipt me-2"></i> Zamówienia</a></li>
+                <li><a href="admin-settings.html" class="nav-link text-light"><i class="bi bi-gear me-2"></i> Ustawienia</a></li>
+            </ul>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-accent admin-navbar">
+        <div class="container-fluid">
+            <button id="adminSidebarToggle" class="btn btn-outline-accent me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menu nawigacji">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <a class="navbar-brand text-accent brand-font" href="index.html">
+                <i class="bi bi-shield-lock-fill"></i> W40k ADMIN
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3 d-none d-sm-inline"><i class="bi bi-person-circle"></i> JanAdmin1</span>
+                <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sklep</span></a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid flex-grow-1 d-flex p-0" style="overflow-x: hidden; min-height: 0;">
+        <div class="d-flex flex-column p-3 admin-sidebar admin-sidebar-static" style="width: 250px;">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item"><a href="admin-index.html" class="nav-link text-light" aria-label="admin przegląd"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a></li>
+                <li><a href="admin-products.html" class="nav-link active bg-accent text-dark fw-bold" aria-label="admin asortyment"><i class="bi bi-boxes me-2"></i> Asortyment</a></li>
+                <li><a href="admin-orders.html" class="nav-link text-light" aria-label="admin zamówienia"><i class="bi bi-receipt me-2"></i> Zamówienia</a></li>
+                <li><a href="admin-settings.html" class="nav-link text-light" aria-label="admin ustawienia"><i class="bi bi-gear me-2"></i> Ustawienia</a></li>
+            </ul>
+        </div>
+        <main class="flex-grow-1 p-4 bg-dark">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+                <div class="d-flex align-items-center gap-3">
+                    <a href="admin-products.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Powrót</a>
+                    <h1 class="h2 text-light brand-font mb-0">Dodaj nowy produkt</h1>
+                </div>
+            </div>
+            <form class="needs-validation" novalidate>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="bg-card p-4 rounded border border-secondary mb-4">
+                            <h2 class="h5 text-light border-bottom border-secondary pb-2 mb-4">Informacje podstawowe</h2>
+                            <div class="mb-3">
+                                <label for="prodName" class="form-label text-muted">Nazwa produktu</label>
+                                <input type="text" class="form-control" id="prodName" placeholder="np. Space Marines: Intercessors" required>
+                                <div class="invalid-feedback">Podaj nazwę produktu.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="prodDesc" class="form-label text-muted">Opis produktu</label>
+                                <textarea class="form-control" id="prodDesc" rows="6" placeholder="Szczegółowy opis produktu..."></textarea>
+                            </div>
+                        </div>
+                        <div class="bg-card p-4 rounded border border-secondary">
+                            <h2 class="h5 text-light border-bottom border-secondary pb-2 mb-4">Media</h2>
+                            <div class="text-center border border-secondary border-dashed p-5 rounded mb-3">
+                                <i class="bi bi-cloud-arrow-up display-3 text-secondary mb-3 d-block"></i>
+                                <label for="formFileMultiple" class="form-label text-muted mb-2">Przeciągnij zdjęcia lub kliknij, by dodać</label>
+                                <input class="form-control bg-dark text-light border-secondary mt-2 w-75 mx-auto" type="file" id="formFileMultiple" multiple>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="bg-card p-4 rounded border border-secondary mb-4">
+                            <h2 class="h5 text-light border-bottom border-secondary pb-2 mb-4">Organizacja</h2>
+                            <div class="mb-3">
+                                <label for="category" class="form-label text-muted">Kategoria główna</label>
+                                <select class="form-select bg-dark text-light border-secondary" id="category" required>
+                                    <option value="" selected disabled>Wybierz kategorię...</option>
+                                    <option value="1">Warhammer 40k</option>
+                                    <option value="2">Age of Sigmar</option>
+                                    <option value="3">Kill Team</option>
+                                    <option value="4">Farby</option>
+                                    <option value="5">Narzędzia</option>
+                                </select>
+                                <div class="invalid-feedback">Wybierz kategorię.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tags" class="form-label text-muted">Tagi (po przecinku)</label>
+                                <input type="text" class="form-control" id="tags" placeholder="np. Space Marines, Infantry">
+                            </div>
+                        </div>
+                        <div class="bg-card p-4 rounded border border-secondary mb-4">
+                            <h2 class="h5 text-light border-bottom border-secondary pb-2 mb-4">Wycena i stan magazynowy</h2>
+                            <div class="mb-3">
+                                <label for="price" class="form-label text-muted">Cena Brutto (PLN)</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark text-muted border-secondary">zł</span>
+                                    <input type="number" step="0.01" min="0" class="form-control" id="price" placeholder="0.00" required>
+                                </div>
+                                <div class="invalid-feedback">Podaj cenę produktu.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="salePrice" class="form-label text-muted">Cena Promocyjna <span class="text-secondary small">(opcjonalnie)</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-dark text-muted border-secondary">zł</span>
+                                    <input type="number" step="0.01" min="0" class="form-control" id="salePrice" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="stock" class="form-label text-muted">Ilość w magazynie</label>
+                                <input type="number" min="0" class="form-control" id="stock" value="0" required>
+                                <div class="invalid-feedback">Podaj ilość w magazynie.</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-accent w-100 py-3 fw-bold fs-5">
+                            <i class="bi bi-save me-2"></i> Zapisz produkt
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+</body>
+</html>

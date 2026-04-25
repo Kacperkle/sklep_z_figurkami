@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administratora - Asortyment</title>
+    <meta name="description" content="Panel administratora sklepu Warhammer 40k – zarządzaj asortymentem, produktami i stanem magazynowym.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        html, body { overflow-x: hidden; max-width: 100vw; }
+    </style>
+</head>
+<body>
+    <div class="offcanvas offcanvas-start admin-offcanvas" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel" role="dialog">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="adminSidebarLabel"><i class="bi bi-shield-lock-fill"></i> W40k ADMIN</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item">
+                    <a href="admin-index.html" class="nav-link text-light"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a>
+                </li>
+                <li>
+                    <a href="admin-products.html" class="nav-link active"><i class="bi bi-boxes me-2"></i> Asortyment</a>
+                </li>
+                <li>
+                    <a href="admin-orders.html" class="nav-link text-light"><i class="bi bi-receipt me-2"></i> Zamówienia</a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="nav-link text-light"><i class="bi bi-gear me-2"></i> Ustawienia</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-accent admin-navbar">
+        <div class="container-fluid">
+            <button id="adminSidebarToggle" class="btn btn-outline-accent me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menu nawigacji">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <a class="navbar-brand text-accent brand-font" href="index.html">
+                <i class="bi bi-shield-lock-fill"></i> W40k ADMIN
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3 d-none d-sm-inline"><i class="bi bi-person-circle"></i> JanAdmin1</span>
+                <a href="index.html" class="btn btn-outline-light btn-sm"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sklep</span></a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid flex-grow-1 d-flex p-0" style="overflow-x: hidden; min-height: 0;">
+        <div class="d-flex flex-column p-3 admin-sidebar admin-sidebar-static" style="width: 250px;">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li class="nav-item">
+                    <a href="admin-index.html" class="nav-link text-light"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a>
+                </li>
+                <li>
+                    <a href="admin-products.html" class="nav-link active bg-accent text-dark fw-bold"><i class="bi bi-boxes me-2"></i> Asortyment</a>
+                </li>
+                <li>
+                    <a href="admin-orders.html" class="nav-link text-light"><i class="bi bi-receipt me-2"></i> Zamówienia</a>
+                </li>
+                <li>
+                    <a href="admin-settings.html" class="nav-link text-light"><i class="bi bi-gear me-2"></i> Ustawienia</a>
+                </li>
+            </ul>
+        </div>
+        <main class="flex-grow-1 p-4 bg-dark">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+                <h1 class="h2 text-light brand-font">Asortyment</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <a href="admin-product-add.html" class="btn btn-sm btn-accent fw-bold"><i class="bi bi-plus-circle"></i> Dodaj nowy produkt</a>
+                </div>
+            </div>
+            <div class="bg-card p-3 rounded border border-secondary mb-4">
+                <form class="row g-3 align-items-center">
+                    <div class="col-md-4">
+                        <label for="searchProduct" class="visually-hidden">Wyszukaj produkt</label>
+                        <input id="searchProduct" type="text" class="form-control bg-dark text-light border-secondary" placeholder="Wyszukaj po nazwie lub ID...">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filterCategory" class="visually-hidden">Kategoria</label>
+                        <select id="filterCategory" class="form-select bg-dark text-light border-secondary">
+                            <option selected>Wszystkie kategorie</option>
+                            <option value="1">Warhammer 40k</option>
+                            <option value="2">Age of Sigmar</option>
+                            <option value="3">Farby</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="filterStock" class="visually-hidden">Filtruj po stanie magazynowym</label>
+                        <select id="filterStock" class="form-select bg-dark text-light border-secondary">
+                            <option selected>Stan magazynowy</option>
+                            <option value="1">Dostępne</option>
+                            <option value="2">Brak na stanie</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <button type="submit" class="btn btn-outline-light w-100">Filtruj</button>
+                    </div>
+                </form>
+            </div>
+            <div class="table-responsive bg-card rounded border border-secondary">
+                <table class="table table-dark table-striped table-hover mb-0 align-middle" style="min-width: 800px;">
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Zdjęcie</th>
+                            <th scope="col">Nazwa Produktu</th>
+                            <th scope="col">Kategoria</th>
+                            <th scope="col">Cena</th>
+                            <th scope="col">Stan</th>
+                            <th scope="col" class="text-end">Akcje</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-secondary">
+                        <tr>
+                            <th scope="row">#10045</th>
+                            <td><img src="https://placehold.co/40x40/222/555" alt="mini" class="rounded"></td>
+                            <td>Space Marines: Intercessors</td>
+                            <td>Warhammer 40k</td>
+                            <td>210.00 zł</td>
+                            <td><span class="badge bg-success">Dostępny (15)</span></td>
+                            <td class="text-end">
+                                <a href="admin-product-edit.html" class="btn btn-sm btn-outline-warning" title="Edytuj"><i class="bi bi-pencil"></i></a>
+                                <button class="btn btn-sm btn-outline-danger" title="Usuń"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">#10046</th>
+                            <td><img src="https://placehold.co/40x40/222/555" alt="mini" class="rounded"></td>
+                            <td>Slaves to Darkness: Warriors</td>
+                            <td>Age of Sigmar</td>
+                            <td>190.00 zł</td>
+                            <td><span class="badge bg-success">Dostępny (4)</span></td>
+                            <td class="text-end">
+                                <a href="admin-product-edit.html" class="btn btn-sm btn-outline-warning" title="Edytuj"><i class="bi bi-pencil"></i></a>
+                                <button class="btn btn-sm btn-outline-danger" title="Usuń"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">#10047</th>
+                            <td><img src="https://placehold.co/40x40/222/555" alt="mini" class="rounded"></td>
+                            <td>Citadel: Nuln Oil (18ml)</td>
+                            <td>Farby</td>
+                            <td>24.00 zł</td>
+                            <td><span class="badge bg-danger">Brak (0)</span></td>
+                            <td class="text-end">
+                                <a href="admin-product-edit.html" class="btn btn-sm btn-outline-warning" title="Edytuj"><i class="bi bi-pencil"></i></a>
+                                <button class="btn btn-sm btn-outline-danger" title="Usuń"><i class="bi bi-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="mt-4" aria-label="...">
+                <ul class="pagination justify-content-end mb-0">
+                    <li class="page-item disabled"><span class="page-link bg-dark text-muted border-secondary">Poprzednia</span></li>
+                    <li class="page-item active" aria-current="page"><span class="page-link bg-accent text-dark border-accent" style="background-color: var(--accent-color); border-color: var(--accent-color)">1</span></li>
+                    <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">Następna</a></li>
+                </ul>
+            </nav>
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
+

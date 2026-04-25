@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sklep - Figruki i Akcesoria | Sklep Warhammer</title>
+    <meta name="description" content="Sklep Warhammer – figurki, farby i akcesoria. Sprawdź ofertę Warhammer 40k, Age of Sigmar i Kill Team. Szybka wysyłka.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <link rel="preload" as="image" href="graphic/intercessors_primaris_1.svg" imagesizes="(max-width: 768px) 100vw, 400px">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-dice-d20"></i> W40k-SHOP
+            </a>
+            <button class="navbar-toggler navbar-dark bg-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="otwurz menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <form class="d-flex mx-auto search-form my-2 my-lg-0 w-100 w-lg-50">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Czego szukasz?">
+                        <button class="btn btn-outline-accent" type="submit"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+                <ul class="navbar-nav mb-2 mb-lg-0 ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link text-accent" href="products.html">Figurki</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Farby i Akcesoria</a></li>
+                    <li class="nav-item border-start border-secondary ps-3 ms-2 d-none d-lg-flex align-items-center gap-3">
+                        <a class="nav-link text-accent d-flex align-items-center gap-1" href="login.html">
+                            <i class="bi bi-person fs-5"></i>
+                            <span class="d-none d-xl-inline">Zaloguj</span>
+                        </a>
+                        <a class="nav-link position-relative" href="cart.html">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-3 w-100 d-flex gap-2">
+                        <a class="btn btn-outline-accent w-50" href="login.html"><i class="bi bi-person"></i> Zaloguj</a>
+                        <a class="btn btn-accent w-50" href="cart.html"><i class="bi bi-cart3"></i> Koszyk (0)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="index.html" class="text-accent text-decoration-none">Strona główna</a></li>
+                <li class="breadcrumb-item active text-light" aria-current="page">Wszystkie produkty</li>
+            </ol>
+        </nav>
+        <div class="row mt-4">
+            <aside class="col-lg-3 mb-4">
+                <button id="filterToggleBtn" class="btn btn-outline-accent w-100 mb-3 d-flex d-lg-none align-items-center justify-content-between" type="button" data-bs-toggle="collapse" data-bs-target="#filtersPanel" aria-expanded="false" aria-controls="filtersPanel">
+                    <span><i class="bi bi-funnel me-2"></i>Filtry</span>
+                    <i class="bi bi-chevron-down filter-chevron collapsed"></i>
+                </button>
+                <div class="collapse" id="filtersPanel">
+                    <div class="bg-card p-4 rounded border border-secondary sticky-lg-top" style="top: 100px; z-index: 1000;">
+                        <h2 class="h5 brand-font mb-4 border-bottom border-secondary pb-2 filter-collapsible-header"><i class="bi bi-funnel"></i> Filtry</h2>
+                        <div class="mb-4">
+                            <h3 class="h6 fw-bold text-light mb-3">Universum</h3>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="cat1">
+                                <label class="form-check-label text-muted" for="cat1">Warhammer 40,000</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="cat2">
+                                <label class="form-check-label text-muted" for="cat2">Age of Sigmar</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="cat3">
+                                <label class="form-check-label text-muted" for="cat3">Kill Team</label>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <h3 class="h6 fw-bold text-light mb-3">Typ produktu</h3>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="type1">
+                                <label class="form-check-label text-muted" for="type1">Zestawy Startowe</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="type2">
+                                <label class="form-check-label text-muted" for="type2">Pojedyncze Modele</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" value="" id="type3">
+                                <label class="form-check-label text-muted" for="type3">Chemia i Farby</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-accent w-100">Filtruj</button>
+                    </div>
+                </div>
+            </aside>
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4 bg-card p-3 border border-secondary rounded">
+                    <span class="text-muted">Znaleziono: <strong>48</strong> produktów</span>
+                    <div class="d-flex align-items-center gap-4 flex-wrap">
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="itemsPerPage" class="text-nowrap text-light mb-0">Liczba na stronę:</label>
+                            <select id="itemsPerPage" class="form-select form-select-sm w-auto bg-dark text-light border-secondary">
+                                <option value="10">10</option>
+                                <option value="25" selected>25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <label for="sort" class="text-nowrap text-light mb-0">Sortuj według:</label>
+                            <select id="sort" class="form-select form-select-sm w-auto bg-dark text-light border-secondary">
+                                <option value="pop">Popularność</option>
+                                <option value="price_asc">Cena: rosnąco</option>
+                                <option value="price_desc">Cena: malejąco</option>
+                                <option value="name_asc">Nazwa: A-Z</option>
+                                <option value="name_desc">Nazwa: Z-A</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row row-cols-2 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-3 g-md-4">
+                    <div class="col">
+                        <div class="card product-card">
+                            <img src="graphic/intercessors_primaris_1.svg" class="card-img-top" alt="Space Marines Intercessors" width="400" height="300" fetchpriority="high" loading="eager" decoding="async">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge badge-40k mb-2">W40K</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Space Marines: Intercessors</a>
+                                <p class="small text-muted mb-3">Adeptus Astartes core troops for any army.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-muted">210,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x300/222/555?text=Age+of+Sigmar" class="card-img-top" alt="...">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge badge-warhammer mb-2">AoS</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Slaves to Darkness: Warriors</a>
+                                <p class="small text-muted mb-3">Chaos warriors ready to conquer realms.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-muted">190,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x300/222/555?text=Citadel+Paint" class="card-img-top" alt="...">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge bg-secondary mb-2">Farby</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Citadel: Nuln Oil (18ml)</a>
+                                <p class="small text-muted mb-3">Liquid talent in a bottle.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-muted">24,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x300/222/555?text=Necrons" class="card-img-top" alt="...">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge badge-40k mb-2">W40K</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Necron Warriors</a>
+                                <p class="small text-muted mb-3">10 models and scarab swarms.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-muted">165,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col">
+                        <div class="card product-card">
+                            <div class="position-absolute top-0 start-0 p-2"><span class="badge bg-danger">WYPRZEDAŻ</span></div>
+                            <img src="https://placehold.co/400x300/222/555?text=Brush" class="card-img-top" alt="...">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge bg-secondary mb-2">Narzędzia</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Pędzel Citadel M Layer</a>
+                                <p class="small text-muted mb-3">Idealny do detali.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-danger">29,00 zł <small class="text-decoration-line-through text-muted fs-6">35,00</small></span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x300/222/555?text=Kill+Team" class="card-img-top" alt="...">
+                            <div class="card-body border-top border-secondary">
+                                <span class="badge badge-40k mb-2 ">Kill Team</span>
+                                <a href="product.html" class="card-title d-block mb-1 text-muted">Kill Team: Octarius</a>
+                                <p class="small text-muted mb-3">Boxed game full set.</p>
+                                <div class="mt-auto d-flex justify-content-between align-items-center border-top border-secondary pt-3">
+                                    <span class="price text-muted">750,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <nav class="mt-5" aria-label="Page navigation">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled"><a class="page-link bg-dark text-muted border-secondary" href="#">Poprzednia</a></li>
+                        <li class="page-item active"><a class="page-link bg-accent text-dark border-accent" style="background-color: var(--accent-color); border-color: var(--accent-color)" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">Następna</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </main>
+    <footer class="py-4 mt-5 text-light bg-dark border-top border-secondary">
+        <div class="container text-center mt-3">
+            <div class="d-flex justify-content-center text-muted small">
+                <span>&copy; 2026 W40K-SHOP</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
+

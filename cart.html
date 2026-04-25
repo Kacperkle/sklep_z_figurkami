@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twój Koszyk | Sklep Warhammer</title>
+    <meta name="description" content="Twój koszyk w sklepie Warhammer W40k. Sprawdź zamówienie, zarządzaj produktami i przejdź do bezpiecznej płatności online.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="graphic/intercessors_primaris_1.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        body {
+            font-family: system-ui, -apple-system, Arial, sans-serif;
+            background: #121212;
+            color: #e8e8e8;
+            margin: 0;
+        }
+
+        h1, h2, h3 {
+            font-family: system-ui, sans-serif;
+        }
+
+        .navbar {
+            min-height: 70px;
+            background: #0a0a0a;
+            border-bottom: 2px solid #fca311;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .table {
+            width: 100%;
+            color: #fff;
+        }
+
+        main {
+            min-height: 70vh;
+        }
+
+        .table td img {
+            width: 100px;
+            height: 100px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html" aria-label="strona główna">
+                <i class="bi bi-dice-d20"></i> W40k-SHOP
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-3">
+                <a class="nav-link text-accent d-flex align-items-center gap-1" href="login.html" aria-label="zaloguj się">
+                    <i class="bi bi-person fs-5"></i>
+                    <span class="d-none d-sm-inline">Zaloguj</span>
+                </a>
+                <a class="nav-link text-accent d-flex align-items-center gap-1" href="cart.html" aria-label="koszyk">
+                    <i class="bi bi-cart3 fs-5"></i>
+                    <span id="cart-badge" class="badge rounded-pill bg-danger">2</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-5 flex-grow-1">
+        <h2 class="brand-font mb-4 border-bottom border-warning pb-2 d-inline-block border-3">Twój Koszyk</h2>
+        <div class="row g-4 mt-2">
+            <div class="col-lg-8">
+                <div class="table-responsive bg-card rounded border border-secondary">
+                    <table class="table table-dark table-hover mb-0 align-middle text-center" style="table-layout: fixed; min-width: 600px;">
+                        <thead class="border-secondary">
+                            <tr>
+                                <th scope="col" class="text-start ps-3" style="width: 40%;">Produkt</th>
+                                <th scope="col" style="width: 18%;">Cena</th>
+                                <th scope="col" style="width: 18%;">Ilość</th>
+                                <th scope="col" style="width: 18%;">Wartość</th>
+                                <th scope="col" style="width: 6%;"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="border-secondary">
+                            <tr>
+                                <td class="text-start ps-3">
+                                    <div class="d-flex align-items-center gap-3" style="min-width: 0;">
+                                        <img src="graphic/intercessors_primaris_1.svg" alt="Space Marines Intercessors figurka" fetchpriority="high" class="rounded border border-secondary flex-shrink-0" style="width: 100px; height: 100px; object-fit: contain; background-color: #222;">
+                                        <div style="min-width: 0; word-wrap: break-word; white-space: normal;">
+                                            <h3 class="h6 mb-0 text-wrap"><a href="product.html" class="text-light text-decoration-none">Space Marines: Intercessors</a></h3>
+                                            <small class="text-muted">Kategoria: W40k</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>210,00 zł</td>
+                                <td>
+                                    <label for="qty1" class="visually-hidden">Ilość produktu Intercessors</label>
+                                    <input id="qty1" type="number" class="form-control form-control-sm text-center bg-dark text-light border-secondary" value="1" min="1">
+                                </td>
+                                <td class="fw-bold text-accent">210,00 zł</td>
+                                <td>
+                                    <button class="btn btn-outline-danger btn-sm" aria-label="Usuń"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-start ps-3">
+                                    <div class="d-flex align-items-center gap-3" style="min-width: 0;">
+                                        <img src="https://placehold.co/60x60/222/555" alt="..." class="rounded border border-secondary flex-shrink-0" style="width: 100px; height: 100px; object-fit: contain; background-color: #222;">
+                                        <div style="min-width: 0; word-wrap: break-word; white-space: normal;">
+                                            <h3 class="h6 mb-0 text-wrap"><a href="product.html" class="text-light text-decoration-none">Citadel: Nuln Oil</a></h3>
+                                            <small class="text-muted">Kategoria: Farby</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>24,00 zł</td>
+                                <td>
+                                    <label for="qty2" class="visually-hidden">Ilość produktu Nuln Oil</label>
+                                    <input id="qty2" type="number" class="form-control form-control-sm text-center bg-dark text-light border-secondary" value="2" min="1">
+                                </td>
+                                <td class="fw-bold text-accent">48,00 zł</td>
+                                <td>
+                                    <button class="btn btn-outline-danger btn-sm" aria-label="Usuń"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3 d-flex gap-3 justify-content-between">
+                    <a href="products.html" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Kontynuuj zakupy</a>
+                    <button class="btn btn-secondary"><i class="bi bi-arrow-clockwise"></i> Przelicz koszyk</button>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="bg-card p-4 rounded border border-secondary">
+                    <h2 class="h5 brand-font mb-4 border-bottom border-secondary pb-2">Podsumowanie zamówienia</h2>                    
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Wartość produktów:</span>
+                        <span class="text-light">258,00 zł</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-3 text-success">
+                        <span>Zniżka promocyjna:</span>
+                        <span>- 0,00 zł</span>
+                    </div>
+                    <div class="input-group mb-4">
+                        <input type="text" class="form-control bg-dark border-secondary text-light" placeholder="Kod rabatowy">
+                        <button class="btn btn-outline-secondary text-light" type="button">Dodaj</button>
+                    </div>
+                    <hr class="border-secondary">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <span class="fw-bold fs-5 text-light">Do zapłaty:</span>
+                        <span class="fw-bold fs-4 text-accent">258,00 zł</span>
+                    </div>
+                    <a href="checkout.html" class="btn btn-accent w-100 py-3 fw-bold text-uppercase fs-5">Przejdź do dostawy <i class="bi bi-chevron-right"></i></a>
+                    <div class="text-center mt-3 small text-muted">
+                        <i class="bi bi-shield-check"></i> Szyfrowanie SSL. Bezpieczne płatności.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-4 text-light bg-dark border-top border-secondary mt-auto text-center">
+        <span class="text-muted small">&copy; 2026 W40K-SHOP</span>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje Konto | Sklep Warhammer</title>
+    <meta name="description" content="Panel użytkownika sklepu Warhammer 40K - zarządzaj kontem, zamówieniami i danymi.">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    </noscript>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-dice-d20"></i> W40k-SHOP
+            </a>
+            <button class="navbar-toggler navbar-dark bg-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Otwórz menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <form class="d-flex mx-auto search-form my-2 my-lg-0 w-100 w-lg-50" action="products.html">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Czego szukasz?">
+                        <button class="btn btn-outline-accent" type="submit" aria-label="Szukaj">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </form>
+                <ul class="navbar-nav mb-2 mb-lg-0 ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link text-accent" href="products.html">Figurki</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Farby i Akcesoria</a></li>
+                    
+                    <li class="nav-item border-start border-secondary ps-3 ms-2 d-none d-lg-flex align-items-center gap-3">
+                        <a class="nav-link text-accent d-flex align-items-center gap-1 active" href="account.html">
+                            <i class="bi bi-person-check fs-5"></i>
+                            <span class="d-none d-xl-inline">Jan Kowalski</span>
+                        </a>
+                        <a class="nav-link position-relative text-accent" href="cart.html">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-3 w-100 d-flex gap-2">
+                        <a class="btn btn-outline-accent w-50" href="account.html"><i class="bi bi-person-check"></i> Moje Konto</a>
+                        <a class="btn btn-accent w-50" href="cart.html"><i class="bi bi-cart3"></i> Koszyk (0)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main class="container py-4 flex-grow-1">
+        <h2 class="brand-font mb-4 border-bottom border-warning pb-2 d-inline-block border-3">Twój Profil</h2>
+        <div class="row g-4 mt-2">
+            <div class="col-lg-3">
+                <div class="bg-card p-3 rounded border border-secondary">
+                    <div class="nav flex-column nav-pills gap-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                        <button class="nav-link active bg-dark border border-secondary text-start d-flex align-items-center gap-2" id="v-pills-profile-tab" data-bs-toggle="pill" data-bs-target="#v-pills-profile" type="button" role="tab" style="color: var(--text-main);">
+                            <i class="bi bi-person-vcard"></i> Moje dane
+                        </button>
+                        <button class="nav-link bg-dark border border-secondary text-start d-flex align-items-center gap-2" id="v-pills-orders-tab" data-bs-toggle="pill" data-bs-target="#v-pills-orders" type="button" role="tab" style="color: var(--text-main);">
+                            <i class="bi bi-box-seam"></i> Moje zamówienia
+                        </button>       
+                        <button class="btn btn-outline-danger mt-1 text-start d-flex align-items-center gap-2">
+                            <i class="bi bi-box-arrow-right"></i> Wyloguj
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-9">
+                <div class="tab-content" id="v-pills-tabContent">
+                    <div class="tab-pane fade show active" id="v-pills-profile" role="tabpanel">
+                        <div class="bg-card p-4 rounded border border-secondary">
+                            <h3 class="h4 mb-4 text-accent brand-font">Dane kontaktowe i adresowe</h3>
+                            <form>
+                                <div class="row g-3">
+                                    <div class="col-sm-6">
+                                        <label for="firstName" class="form-label text-muted">Imię</label>
+                                        <input type="text" class="form-control" id="firstName" value="Jan">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label for="lastName" class="form-label text-muted">Nazwisko</label>
+                                        <input type="text" class="form-control" id="lastName" value="Kowalski">
+                                    </div>
+                                    <div class="col-sm-12">
+                                        <label for="email" class="form-label text-muted">E-mail</label>
+                                        <input type="email" class="form-control" id="email" value="jan.kowalski@example.com">
+                                    </div>
+                                    
+                                    <div class="col-12 mt-4">
+                                        <label for="address" class="form-label text-muted">Ulica i numer</label>
+                                        <input type="text" class="form-control" id="address" value="ul. Bitewna 12/4">
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label for="zip" class="form-label text-muted">Kod pocztowy</label>
+                                        <input type="text" class="form-control" id="zip" value="00-123">
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <label for="city" class="form-label text-muted">Miejscowość</label>
+                                        <input type="text" class="form-control" id="city" value="Warszawa">
+                                    </div>
+                                    <div class="col-12 text-end mt-4">
+                                        <button type="button" class="btn btn-accent btn-lg px-4 fs-6">Zapisz zmiany</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="v-pills-orders" role="tabpanel">
+                        <div class="bg-card p-4 rounded border border-secondary mb-3">
+                            <h3 class="h4 mb-4 text-accent brand-font">Historia Zamówień</h3>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover align-middle mb-0">
+                                    <thead class="border-secondary">
+                                        <tr>
+                                            <th>Nr zamówienia</th>
+                                            <th>Data</th>
+                                            <th>Status</th>
+                                            <th>Kwota</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="border-secondary">
+                                        <tr>
+                                            <td>#10045</td>
+                                            <td>10 Kwi 2026</td>
+                                            <td><span class="badge bg-success">Wysłane</span></td>
+                                            <td class="text-accent fw-bold">258,00 zł</td>
+                                            <td class="text-end"><button class="btn btn-sm btn-outline-light">Szczegóły</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#09912</td>
+                                            <td>02 Mar 2026</td>
+                                            <td><span class="badge bg-secondary">Zrealizowane</span></td>
+                                            <td class="text-accent fw-bold">120,50 zł</td>
+                                            <td class="text-end"><button class="btn btn-sm btn-outline-light">Szczegóły</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="py-4 mt-auto text-light bg-dark border-top border-secondary text-center">
+        <span class="text-muted small">&copy; 2026 W40K-SHOP</span>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+    <script>
+        document.querySelectorAll('.nav-pills .nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('.nav-pills .nav-link').forEach(el => {
+                    el.style.backgroundColor = '';
+                    el.style.borderColor = '';
+                });
+                this.style.backgroundColor = '#333';
+                this.style.borderColor = 'var(--accent-color)';
+            });
+        });
+    </script>
+</body>
+</html>
+

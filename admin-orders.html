@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamówienia - Panel Administratora</title>
+    <meta name="description" content="Panel administratora sklepu Warhammer 40K - zarządzanie zamówieniami, statusami i klientami.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        html, body { overflow-x: hidden; max-width: 100vw; }
+    </style>
+</head>
+<body>
+    <div class="offcanvas offcanvas-start admin-offcanvas" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel" role="dialog">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="adminSidebarLabel"><i class="bi bi-shield-lock-fill"></i> W40k ADMIN</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Zamknij"></button>
+        </div>
+        <div class="offcanvas-body p-3">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li><a href="admin-index.html" class="nav-link text-light" aria-label="admin przegląd"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a></li>
+                <li><a href="admin-products.html" class="nav-link text-light" aria-label="admin asortyment"><i class="bi bi-boxes me-2"></i> Asortyment</a></li>
+                <li><a href="admin-orders.html" class="nav-link active" aria-label="admin zamówienia"><i class="bi bi-receipt me-2"></i> Zamówienia</a></li>
+                <li><a href="admin-settings.html" class="nav-link text-light" aria-label="admin ustawienia"><i class="bi bi-gear me-2"></i> Ustawienia</a></li>
+            </ul>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-accent admin-navbar">
+        <div class="container-fluid">
+            <button id="adminSidebarToggle" class="btn btn-outline-accent me-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar" aria-label="Menu nawigacji">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <a class="navbar-brand text-accent brand-font" href="index.html" aria-label="strona główna">
+                <i class="bi bi-shield-lock-fill"></i> W40k ADMIN
+            </a>
+            <div class="ms-auto d-flex align-items-center">
+                <span class="text-light me-3 d-none d-sm-inline"><i class="bi bi-person-circle"></i> JanAdmin1</span>
+                <a href="index.html" class="btn btn-outline-light btn-sm" aria-label="strona główna"><i class="bi bi-box-arrow-right"></i> <span class="d-none d-sm-inline">Sklep</span></a>
+            </div>
+        </div>
+    </nav>
+    <div class="container-fluid flex-grow-1 d-flex p-0" style="overflow-x: hidden; min-height: 0;">
+        <div class="d-flex flex-column p-3 admin-sidebar admin-sidebar-static" style="width: 250px;">
+            <ul class="nav nav-pills flex-column mb-auto mt-2 gap-2">
+                <li><a href="admin-index.html" class="nav-link text-light" aria-label="admin przegląd"><i class="bi bi-speedometer2 me-2"></i> Przegląd</a></li>
+                <li><a href="admin-products.html" class="nav-link text-light" aria-label="admin asortyment"><i class="bi bi-boxes me-2"></i> Asortyment</a></li>
+                <li><a href="admin-orders.html" class="nav-link active bg-accent text-dark fw-bold" aria-label="admin zamówienia"><i class="bi bi-receipt me-2"></i> Zamówienia</a></li>
+                <li><a href="admin-settings.html" class="nav-link text-light" aria-label="admin ustawienia"><i class="bi bi-gear me-2"></i> Ustawienia</a></li>
+            </ul>
+        </div>
+        <main class="flex-grow-1 p-4 bg-dark">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom border-secondary">
+                <h1 class="h2 text-light brand-font">Zamówienia</h1>
+                <div class="btn-toolbar mb-2 mb-md-0">
+                    <button type="button" class="btn btn-sm btn-outline-light"><i class="bi bi-download"></i> Eksportuj CSV</button>
+                </div>
+            </div>
+            <div class="row g-4 mb-4">
+                <div class="col-6 col-md-3">
+                    <div class="bg-card p-3 rounded border border-secondary border-start border-4 border-warning h-100">
+                        <div class="text-muted small">Nowe zamówienia</div>
+                        <div class="fs-3 fw-bold text-light">12</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="bg-card p-3 rounded border border-secondary border-start border-4 border-info h-100">
+                        <div class="text-muted small">W trakcie realizacji</div>
+                        <div class="fs-3 fw-bold text-light">5</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="bg-card p-3 rounded border border-secondary border-start border-4 border-success h-100">
+                        <div class="text-muted small">Wysłane / Zrealizowane (Dziś)</div>
+                        <div class="fs-3 fw-bold text-light">8</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="bg-card p-3 rounded border border-secondary border-start border-4 border-accent h-100">
+                        <div class="text-muted small">Wartość sprzedaży (Dziś)</div>
+                        <div class="fs-3 fw-bold text-light">4 250 PLN</div>
+                    </div>
+                </div>
+            </div>
+            <div class="table-responsive bg-card rounded border border-secondary">
+                <table class="table table-dark table-striped table-hover mb-0 align-middle" style="min-width: 800px;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nr Zamówienia</th>
+                            <th scope="col">Data dodania</th>
+                            <th scope="col">Klient</th>
+                            <th scope="col">Kwota</th>
+                            <th scope="col">Status płatności</th>
+                            <th scope="col">Status realizacji</th>
+                            <th scope="col" class="text-end">Akcje</th>
+                        </tr>
+                    </thead>
+                    <tbody class="border-secondary">
+                        <tr>
+                            <th scope="row"><a href="#" class="text-accent text-decoration-none">#ZAM-2026-102</a></th>
+                            <td>11.04.2026 15:45</td>
+                            <td>
+                                <div>Jan Kowalski</div>
+                                <small class="text-muted">jan.kowal@example.com</small>
+                            </td>
+                            <td class="fw-bold">272.99 zł</td>
+                            <td><span class="badge bg-success">Opłacone (BLIK)</span></td>
+                            <td>
+                                <select class="form-select form-select-sm bg-dark text-light border-warning" style="width: 140px;">
+                                    <option value="nowe" selected>Nowe</option>
+                                    <option value="pakowanie">W pakowaniu</option>
+                                    <option value="wyslane">Wysłane</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light" title="Szczegóły"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-info" title="Generuj list przewozowy"><i class="bi bi-file-earmark-pdf"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#" class="text-accent text-decoration-none">#ZAM-2026-101</a></th>
+                            <td>11.04.2026 14:10</td>
+                            <td>
+                                <div>Anna Nowak</div>
+                                <small class="text-muted">anna.n@example.com</small>
+                            </td>
+                            <td class="fw-bold">1200.00 zł</td>
+                            <td><span class="badge bg-success">Opłacone (PayU)</span></td>
+                            <td>
+                                <select class="form-select form-select-sm bg-dark text-light border-info" style="width: 140px;">
+                                    <option value="nowe">Nowe</option>
+                                    <option value="pakowanie" selected>W pakowaniu</option>
+                                    <option value="wyslane">Wysłane</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light" title="Szczegóły"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-info" title="Generuj list przewozowy"><i class="bi bi-file-earmark-pdf"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"><a href="#" class="text-accent text-decoration-none">#ZAM-2026-100</a></th>
+                            <td>10.04.2026 09:30</td>
+                            <td>
+                                <div>Michał Wiśniewski</div>
+                                <small class="text-muted">m.wis@example.com</small>
+                            </td>
+                            <td class="fw-bold">45.00 zł</td>
+                            <td><span class="badge bg-warning text-dark">Oczekuje na wpłatę</span></td>
+                            <td>
+                                <select class="form-select form-select-sm bg-dark text-light border-secondary" style="width: 140px;">
+                                    <option value="nowe" selected>Nowe</option>
+                                    <option value="anulowane">Anulowane</option>
+                                </select>
+                            </td>
+                            <td class="text-end">
+                                <button class="btn btn-sm btn-outline-light" title="Szczegóły"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-danger" title="Przypomnij o wpłacie"><i class="bi bi-envelope"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <nav class="mt-4" aria-label="...">
+                <ul class="pagination justify-content-end mb-0">
+                    <li class="page-item disabled"><span class="page-link bg-dark text-muted border-secondary">Poprzednia</span></li>
+                    <li class="page-item active" aria-current="page"><span class="page-link bg-accent text-dark border-accent" style="background-color: var(--accent-color); border-color: var(--accent-color)">1</span></li>
+                    <li class="page-item"><a class="page-link bg-dark text-light border-secondary" href="#">Następna</a></li>
+                </ul>
+            </nav>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,232 @@
+:root {
+  --bg-color-main: #121212;
+  --bg-color-card: #1e1e1e;
+  --bg-color-navbar: #0a0a0a;
+  --accent-color: #fca311;
+  --accent-color-hover: #e5940e;
+  --text-main: #f5f5f5;
+  --text-muted: #b5b5b5;
+  --border-color: #333333;
+}
+
+@font-face {
+  font-family: "bootstrap-icons";
+  src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/fonts/bootstrap-icons.woff2") format("woff2"),
+       url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/fonts/bootstrap-icons.woff") format("woff");
+  font-display: swap;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, Arial, sans-serif;
+  background-color: var(--bg-color-main);
+  color: #e8e8e8;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+  font-family: 'Oswald', system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.navbar {
+  background-color: var(--bg-color-navbar);
+  border-bottom: 2px solid var(--accent-color);
+  min-height: 70px;
+}
+
+.navbar-brand {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  color: var(--accent-color) !important;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  color: var(--text-main) !important;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--accent-color) !important;
+}
+
+.btn-accent {
+  background-color: var(--accent-color);
+  color: #121212;
+  font-weight: 700;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-accent:hover {
+  background-color: var(--accent-color-hover);
+  color: #000;
+  transform: translateY(-2px);
+}
+
+.btn-outline-accent {
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-outline-accent:hover {
+  background-color: var(--accent-color);
+  color: #000;
+}
+
+.btn-outline-secondary {
+  color: #e0e0e0;
+  border-color: #888;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #888;
+  color: #000;
+}
+
+.btn-outline-danger {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ff6b6b;
+  color: #000;
+}
+
+.form-control, .form-select {
+  background-color: #2a2a2a;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  min-height: 48px;
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: #333;
+  color: white;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 0.2rem rgba(252, 163, 17, 0.25);
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.product-card,
+.bg-card {
+  background-color: var(--bg-color-card);
+}
+
+.product-card {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  height: 100%;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+  border-color: var(--accent-color);
+}
+
+.product-card .card-img-top {
+  height: 220px;
+  object-fit: contain;
+  background-color: #222;
+  padding: 8px;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.text-accent {
+  color: var(--accent-color) !important;
+}
+
+.table-dark {
+  --bs-table-bg: var(--bg-color-card);
+  --bs-table-color: var(--text-main);
+  --bs-table-border-color: var(--border-color);
+}
+
+.admin-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100vw;
+}
+
+.admin-sidebar {
+  background-color: var(--bg-color-card);
+  border-right: 1px solid var(--border-color);
+}
+
+.admin-sidebar .nav-link {
+  color: var(--text-muted) !important;
+}
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  background-color: #333;
+  color: var(--accent-color) !important;
+}
+
+.admin-offcanvas {
+  background-color: var(--bg-color-card);
+}
+
+.navbar {
+  min-height: 70px;
+}
+
+footer {
+  background-color: var(--bg-color-navbar);
+  border-top: 1px solid var(--border-color);
+}
+
+main[class="flex-grow-1 p-4 bg-dark"] {
+  overflow-x: auto;
+}
+
+@media (max-width: 575.98px) {
+  .table-responsive table {
+    min-width: 480px;
+  }
+
+  .product-card .card-img-top {
+    height: 140px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .admin-sidebar-static {
+    display: none !important;
+  }
+
+  #adminSidebarToggle {
+    display: flex !important;
+  }
+}

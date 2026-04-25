@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sklep internetowy z figurkami Warhammer. Najlepsze zestawy Age of Sigmar, W40k i farby modelarskie.">
+    <meta name="keywords" content="warhammer, figurki, gry bitewne, sklep modelarski, 40k, age of sigmar">
+    <meta property="og:title" content="Sklep Figurkowy Warhammer">
+    <meta property="og:description" content="Największy wybór figurek z uniwersum Warhammer.">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sklep Figurkowy Warhammer">
+    <title>Strona Główna | Sklep Figurkowy Warhammer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="icon" type="image/png" href="graphic/favicon.png">
+    <style>
+        .product-card {
+            background-color: #1e1e1e;
+            color: #e8e8e8;
+        }
+
+        .product-card .card-title {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .product-card .price {
+            color: #ffb703;
+        }
+
+        .text-muted {
+            color: #cfcfcf !important;
+        }
+
+        .product-card a {
+            color: #ffffff;
+        }
+
+        .product-card a:hover {
+            color: var(--accent-color);
+        }
+
+        .product-card {
+            cursor: pointer;
+        }
+
+        #powitanie{
+            margin: 20px;
+        }
+
+        #kategorieProduktow{
+            background-color: rgb(36, 36, 36);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <i class="bi bi-dice-d20"></i> W40k-SHOP
+            </a>
+            <button class="navbar-toggler navbar-dark bg-dark" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Przełącz nawigację">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <form class="d-flex mx-auto search-form my-2 my-lg-0 w-100 w-lg-50" action="products.html">
+                    <div class="input-group">
+                        <input class="form-control" type="search" placeholder="Czego szukasz?" aria-label="Search">
+                        <button class="btn btn-outline-accent" type="submit" aria-label="szukaj"><i class="bi bi-search"></i></button>
+                    </div>
+                </form>
+                <ul class="navbar-nav mb-2 mb-lg-0 ms-auto align-items-center gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Figurki</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="products.html">Farby i Akcesoria</a>
+                    </li>
+                    <li class="nav-item border-start border-secondary ps-3 ms-2 d-none d-lg-flex align-items-center gap-3">
+                        <a class="nav-link text-accent d-flex align-items-center gap-1" href="login.html" aria-label="zaloguj">
+                            <i class="bi bi-person fs-5"></i>
+                            <span class="d-none d-xl-inline">Zaloguj</span>
+                        </a>
+                        <a class="nav-link position-relative text-accent" href="cart.html">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                0
+                            </span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-lg-none mt-3 w-100 d-flex gap-2">
+                        <a class="btn btn-outline-accent w-50" href="login.html"><i class="bi bi-person"></i> Zaloguj</a>
+                        <a class="btn btn-accent w-50" href="cart.html"><i class="bi bi-cart3"></i> Koszyk (0)</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <main>
+        <section class="hero-section text-center text-light d-flex align-items-center justify-content-center flex-column" id="powitanie">
+            <h1 class="display-3 fw-bold mb-3 brand-font">Wejdź do świata mroku</h1>
+            <p class="lead mb-4 w-100 w-md-75 mx-auto px-3 px-md-0">Tylko u nas znajdziesz limitowane edycje Age of Sigmar i Warhammer 40,000.</p>
+            <a href="products.html" class="btn btn-accent btn-lg px-5 py-3 text-uppercase fw-bold">Zobacz nowości</a>
+        </section>
+        <section class="py-5 bg-card" id="kategorieProduktow">
+            <div class="container">
+                <div class="row text-center g-4">
+                    <div class="col-6 col-md-3">
+                        <a href="products.html" class="text-decoration-none text-light d-block p-4 border border-secondary rounded hover-border-accent h-100 d-flex flex-column justify-content-between">
+                            <i class="bi bi-shield-shaded display-4 text-accent mb-2"></i>
+                            <h2 class="h5 mt-2 text-uppercase">Warhammer 40K</h2>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="products.html" class="text-decoration-none text-light d-block p-4 border border-secondary rounded hover-border-accent h-100 d-flex flex-column justify-content-between">
+                            <i class="bi bi-hammer display-4 text-accent mb-2"></i>
+                            <h2 class="h5 mt-2 text-uppercase">Age of Sigmar</h2>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="products.html" class="text-decoration-none text-light d-block p-4 border border-secondary rounded hover-border-accent h-100 d-flex flex-column justify-content-between">
+                            <i class="bi bi-palette display-4 text-accent mb-2"></i>
+                            <h2 class="h5 mt-2 text-uppercase">Farby / Chemia</h2>
+                        </a>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <a href="products.html" class="text-decoration-none text-light d-block p-4 border border-secondary rounded hover-border-accent h-100 d-flex flex-column justify-content-between">
+                            <i class="bi bi-book display-4 text-accent mb-2"></i>
+                            <h2 class="h5 mt-2 text-uppercase">Podręczniki</h2>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5">
+            <div class="container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2 class="h1 text-light border-start border-4 border-warning ps-3 brand-font">Bestsellery</h2>
+                    <a href="products.html" class="btn btn-outline-light btn-sm">Wszystkie produkty <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="row row-cols-2 row-cols-sm-2 row-cols-lg-4 g-3 g-sm-4">
+                    <div class="col">
+                        <div class="card product-card">
+                            <img src="graphic/intercessors_primaris_1.svg" class="card-img-top w-100" alt="Space Marine" loading="lazy">
+                            <div class="card-body">
+                                <span class="badge badge-40k mb-2 align-self-start">W40K</span>
+                                <a href="product.html" class="card-title mb-2">Space Marines: Intercessors</a>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="price">210,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="Dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card product-card">
+                            <div class="position-absolute top-0 end-0 p-2"><span class="badge bg-danger">NOWOŚĆ</span></div>
+                            <img src="https://placehold.co/400x400/222/555?text=Miniature" class="card-img-top w-100" alt="Stormcast" loading="lazy">
+                            <div class="card-body">
+                                <span class="badge badge-warhammer mb-2 align-self-start">AoS</span>
+                                <a href="product.html" class="card-title mb-2">Stormcast Eternals: Liberators</a>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="price">185,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="Dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x400/222/555?text=Paint" class="card-img-top w-100" alt="Farba" loading="lazy">
+                            <div class="card-body">
+                                <span class="badge bg-secondary mb-2 align-self-start">Akcesoria</span>
+                                <a href="product.html" class="card-title mb-2">Citadel: Mephiston Red (12ml)</a>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="price">15,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart" aria-label="Dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card product-card">
+                            <img src="https://placehold.co/400x400/222/555?text=Miniature" class="card-img-top w-100" alt="Ork Boyz" loading="lazy">
+                            <div class="card-body">
+                                <span class="badge badge-40k mb-2 align-self-start">W40K</span>
+                                <a href="product.html" class="card-title mb-2">Orks: Boyz</a>
+                                <div class="mt-auto d-flex justify-content-between align-items-center">
+                                    <span class="price text-decoration-line-through text-muted fs-6 me-2">120,00 zł</span>
+                                    <span class="price text-danger">99,00 zł</span>
+                                    <button class="btn btn-sm btn-accent btn-add-to-cart ms-auto" aria-label="Dodaj do koszyka"><i class="bi bi-cart-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="py-5" id="news">
+            <div class="container">
+                <div class="row bg-card rounded shadow overflow-hidden border border-secondary">
+                    <div class="col-md-6 p-5 d-flex flex-column justify-content-center">
+                        <h3 class="text-accent brand-font mb-3">Promocja Weekendowa!</h3>
+                        <p class="text-light">Zdobądź farby i pędzle 20% taniej do końca najbliższego weekendu. Przygotuj swoją armię do walki na stole bitewnym.</p>
+                        <a href="products.html" class="btn btn-outline-accent w-50">Sprawdź ofertę</a>
+                    </div>
+                    <div class="col-md-6 p-0">
+                        <img src="https://placehold.co/800x400/333/111?text=Promotion+Banner" alt="Promocja zniżkowa" class="img-fluid h-100 w-100 object-fit-cover" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="py-4 mt-5 text-light">
+        <div class="container text-center text-md-start mt-3">
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-4 col-xl-3 mx-auto mb-4">
+                    <h3 class="h6 text-uppercase fw-bold mb-4 brand-font text-accent">
+                        <i class="bi bi-dice-d20"></i> W40k-SHOP
+                    </h3>
+                    <p class="text-muted">
+                        Twój ulubiony sklep z grami bitewnymi. Zapewniamy najszerszy wybór modeli i farb prosto od Games Workshop.
+                    </p>
+                </div>
+                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
+                    <h3 class="h6 text-uppercase fw-bold mb-4 brand-font">Na skróty</h3>
+                    <p><a href="index.html" class="text-muted text-decoration-none hover-text-accent">Strona główna</a></p>
+                    <p><a href="products.html" class="text-muted text-decoration-none">Sklep</a></p>
+                    <p><a href="cart.html" class="text-muted text-decoration-none">Koszyk</a></p>
+                </div>
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4">
+                    <h3 class="h6 text-uppercase fw-bold mb-4 brand-font">Kontakt</h3>
+                    <p class="text-muted"><i class="bi bi-house-door me-2 text-accent"></i> ul. Bitewna 40, Pruszków</p>
+                    <p class="text-muted"><i class="bi bi-envelope me-2 text-accent"></i> kontakt@w40k-shop.pl</p>
+                    <p class="text-muted"><i class="bi bi-phone me-2 text-accent"></i> +48 123 456 789</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="d-flex justify-content-center text-muted small">
+                <span>&copy; 2026 W40K-SHOP</span>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="./assets/js/main.js" defer></script>
+</body>
+</html>
